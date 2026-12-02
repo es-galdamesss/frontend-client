@@ -16,7 +16,7 @@ const integrantes = [
   },
   {
     nombre: 'Fernando Neira',
-    rol: 'FEÑAA FALTA TU ROOOL',
+    rol: '202329829-8',
     correo: 'fneirab@usm.cl',
   },
 ]
