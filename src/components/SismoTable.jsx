@@ -66,16 +66,38 @@ function SismoTable({
           </Alert>
         )}
 
-        <TableContainer component={Paper} variant="outlined">
-          <Table>
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{ display: { xs: 'block', sm: 'none' }, mb: 1 }}
+        >
+          Desliza horizontalmente para ver todas las columnas.
+        </Typography>
+
+        <TableContainer
+          component={Paper}
+          variant="outlined"
+          sx={{ overflowX: 'auto' }}
+        >
+          <Table
+            size="small"
+            sx={{
+              minWidth: 760,
+              '& .MuiTableCell-root': { px: { xs: 1, sm: 2 } },
+            }}
+          >
             <TableHead>
               <TableRow>
-                <TableCell>Fecha</TableCell>
-                <TableCell>Hora</TableCell>
-                <TableCell>Magnitud</TableCell>
-                <TableCell>Profundidad (km)</TableCell>
-                <TableCell>Ubicación</TableCell>
-                <TableCell>Clasificación</TableCell>
+                <TableCell sx={{ whiteSpace: 'nowrap' }}>Fecha</TableCell>
+                <TableCell sx={{ whiteSpace: 'nowrap' }}>Hora</TableCell>
+                <TableCell sx={{ whiteSpace: 'nowrap' }}>Magnitud</TableCell>
+                <TableCell sx={{ whiteSpace: 'nowrap' }}>
+                  Profundidad (km)
+                </TableCell>
+                <TableCell sx={{ minWidth: 220 }}>Ubicación</TableCell>
+                <TableCell sx={{ whiteSpace: 'nowrap' }}>
+                  Clasificación
+                </TableCell>
               </TableRow>
             </TableHead>
 
@@ -96,18 +118,24 @@ function SismoTable({
               ) : (
                 sismos.map((sismo, indice) => (
                   <TableRow key={`${sismo.fecha}-${sismo.hora}-${indice}`}>
-                    <TableCell>{sismo.fecha || '—'}</TableCell>
-                    <TableCell>{sismo.hora || '—'}</TableCell>
-                    <TableCell>
+                    <TableCell sx={{ whiteSpace: 'nowrap' }}>
+                      {sismo.fecha || '—'}
+                    </TableCell>
+                    <TableCell sx={{ whiteSpace: 'nowrap' }}>
+                      {sismo.hora || '—'}
+                    </TableCell>
+                    <TableCell sx={{ whiteSpace: 'nowrap' }}>
                       {sismo.magnitud != null
                         ? sismo.magnitud.toFixed(1)
                         : '—'}
                     </TableCell>
-                    <TableCell>
+                    <TableCell sx={{ whiteSpace: 'nowrap' }}>
                       {sismo.profundidad != null ? sismo.profundidad : '—'}
                     </TableCell>
-                    <TableCell>{sismo.ubicacion || '—'}</TableCell>
-                    <TableCell>
+                    <TableCell sx={{ minWidth: 220 }}>
+                      {sismo.ubicacion || '—'}
+                    </TableCell>
+                    <TableCell sx={{ whiteSpace: 'nowrap' }}>
                       {sismo.clasificacion ? (
                         <Chip
                           label={sismo.clasificacion}
