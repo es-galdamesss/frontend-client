@@ -1,17 +1,27 @@
-import { createContext, useEffect, useState } from 'react'
+import { createContext, useEffect, useRef, useState } from 'react'
 
-import { fetchSismos } from '../services/bffClient'
+import {
+  fetchSismos,
+  MENSAJE_ERROR,
+  MENSAJE_TIMEOUT,
+} from '../services/bffClient'
 
 export const SismosContext = createContext()
 
 export function SismosProvider({ children }) {
   const [sismos, setSismos] = useState([])
-  const [cargando, setCargando] = useState(false)
+  const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
   const [fallback, setFallback] = useState(false)
   const [ultimaConsulta, setUltimaConsulta] = useState(null)
+  const solicitudEnCurso = useRef(false)
 
   const getSismos = async () => {
+    if (solicitudEnCurso.current) {
+      return
+    }
+
+    solicitudEnCurso.current = true
     setCargando(true)
     setError('')
     setFallback(false)
@@ -25,10 +35,13 @@ export function SismosProvider({ children }) {
       if (!respuesta.fallback) {
         setUltimaConsulta(new Date())
       }
-    } catch {
+    } catch (error) {
       setSismos([])
-      setError('No fue posible obtener los sismos. Intenta nuevamente.')
+      setError(
+        error?.message === MENSAJE_TIMEOUT ? MENSAJE_TIMEOUT : MENSAJE_ERROR,
+      )
     } finally {
+      solicitudEnCurso.current = false
       setCargando(false)
     }
   }

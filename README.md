@@ -91,6 +91,7 @@ Respuesta esperada:
 
 - `fallback: false`: consulta exitosa. `data` puede venir vacío si no hay sismos.
 - `fallback: true`: la API externa no respondió o respondió con un formato inesperado. La vista muestra un aviso.
+- El frontend aborta la consulta después de 8 segundos si el BFF no responde y muestra un aviso de timeout.
 
 ## Scripts
 
