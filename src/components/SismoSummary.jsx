@@ -3,7 +3,7 @@ import { Card, CardContent, Typography } from '@mui/material'
 function SismoSummary({ ultimo, maximo, promedio, cantidad }) {
   return (
     <div className="row g-3 mb-4">
-      <div className="col-12 col-md-4">
+      <div className="col-12 md:col-4">
         <Card variant="outlined" sx={{ height: '100%' }}>
           <CardContent>
             <Typography color="text.secondary" gutterBottom>
@@ -25,7 +25,7 @@ function SismoSummary({ ultimo, maximo, promedio, cantidad }) {
         </Card>
       </div>
 
-      <div className="col-12 col-md-4">
+      <div className="col-12 md:col-4">
         <Card variant="outlined" sx={{ height: '100%' }}>
           <CardContent>
             <Typography color="text.secondary" gutterBottom>
@@ -43,7 +43,7 @@ function SismoSummary({ ultimo, maximo, promedio, cantidad }) {
         </Card>
       </div>
 
-      <div className="col-12 col-md-4">
+      <div className="col-12 md:col-4">
         <Card variant="outlined" sx={{ height: '100%' }}>
           <CardContent>
             <Typography color="text.secondary" gutterBottom>

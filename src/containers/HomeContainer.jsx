@@ -38,7 +38,7 @@ function HomeContainer() {
       </div>
 
       <div className="row g-3 mb-4">
-        <div className="col-12 col-md-4">
+        <div className="col-12 md:col-4">
           <Card variant="outlined" sx={{ height: '100%' }}>
             <CardContent>
               <Typography variant="h6" gutterBottom>
@@ -53,7 +53,7 @@ function HomeContainer() {
           </Card>
         </div>
 
-        <div className="col-12 col-md-4">
+        <div className="col-12 md:col-4">
           <Card variant="outlined" sx={{ height: '100%' }}>
             <CardContent>
               <Typography variant="h6" gutterBottom>
@@ -71,7 +71,7 @@ function HomeContainer() {
           </Card>
         </div>
 
-        <div className="col-12 col-md-4">
+        <div className="col-12 md:col-4">
           <Card variant="outlined" sx={{ height: '100%' }}>
             <CardContent>
               <Typography variant="h6" gutterBottom>
@@ -96,7 +96,7 @@ function HomeContainer() {
         </div>
 
         {integrantes.map((integrante) => (
-          <div className="col-12 col-md-6" key={integrante.correo}>
+          <div className="col-12 md:col-6" key={integrante.correo}>
             <Card variant="outlined" sx={{ height: '100%' }}>
               <CardContent className="d-flex align-items-center gap-3">
                 <Avatar>{integrante.nombre.charAt(0)}</Avatar>
